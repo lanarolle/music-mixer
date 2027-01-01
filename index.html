@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131b">
+    <title>Mixroom — your automatic music mixer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Mixroom home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>mixroom</span>
+        </a>
+        <span class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span> Your audio stays on your device</span>
+      </header>
+
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL DJ, IN THE BROWSER</div>
+        <h1>Make every track<br><span>flow together.</span></h1>
+        <p>Drop in your music. Mixroom lines up your tracks, balances their levels, and blends them with smooth fades.</p>
+      </section>
+
+      <section class="mixer-card" aria-label="Music mixer">
+        <div class="session-header">
+          <div>
+            <div class="section-label">YOUR MIX</div>
+            <h2 id="mix-title">Untitled mix</h2>
+          </div>
+          <div class="session-actions">
+            <button class="button button-quiet" id="rename-button" type="button">✎ <span>Rename</span></button>
+            <button class="button button-quiet" id="clear-button" type="button" disabled>Clear all</button>
+          </div>
+        </div>
+
+        <div class="settings-bar">
+          <label class="setting">
+            <input id="auto-level" type="checkbox" checked>
+            <span class="toggle" aria-hidden="true"></span>
+            <span><strong>Auto level</strong><small>Match track loudness</small></span>
+          </label>
+          <div class="setting-divider"></div>
+          <label class="setting fade-setting" for="fade-length">
+            <span class="fade-icon" aria-hidden="true">◒</span>
+            <span><strong>Crossfade</strong><small>Blend between tracks</small></span>
+            <select id="fade-length" aria-label="Crossfade length">
+              <option value="1">1 sec</option>
+              <option value="2" selected>2 sec</option>
+              <option value="4">4 sec</option>
+              <option value="6">6 sec</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="track-heading">
+          <span>TRACKS <span id="track-count" class="count-pill">0</span></span>
+          <span class="arrange-hint"><span aria-hidden="true">✦</span> In mix order · drag tracks to rearrange</span>
+        </div>
+
+        <div class="track-list" id="track-list" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-visual" aria-hidden="true">
+              <span class="empty-note">♫</span>
+              <span class="empty-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <strong>Your mix starts with a track</strong>
+            <span>Add songs from your device to get started.</span>
+          </div>
+        </div>
+
+        <label class="add-tracks" for="audio-files" id="drop-zone">
+          <input id="audio-files" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple>
+          <span class="add-icon" aria-hidden="true">＋</span>
+          <span><strong>Add music tracks</strong><small>Choose audio files or drop them here</small></span>
+          <span class="browse-button">Browse files</span>
+        </label>
+        <p class="format-note">Audio is processed locally in your browser. Supported formats depend on your browser.</p>
+
+        <div class="mix-footer">
+          <div class="mix-length"><span class="length-icon" aria-hidden="true">◷</span><span id="total-length">0:00 total length</span></div>
+          <div class="playback-actions">
+            <button class="button button-play" id="play-button" type="button" disabled><span class="play-symbol" aria-hidden="true">▶</span> Preview mix</button>
+            <button class="button button-export" id="export-button" type="button" disabled><span aria-hidden="true">↓</span> Export mix</button>
+          </div>
+        </div>
+        <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+        <div class="progress-track" aria-hidden="true"><span id="playback-progress"></span></div>
+      </section>
+
+      <footer class="app-footer">
+        <span>Made for the love of a good transition.</span>
+        <span>Mixroom <span class="footer-dot">•</span> Runs entirely on your device</span>
+      </footer>
+    </main>
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
